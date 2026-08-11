@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="NUFC Tickets">
+
+  <title>NUFC Ticket Tracker</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f3f3f3;
+      color: #111;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      background: #111;
+      color: white;
+      padding: 24px 18px;
+      border-bottom: 4px solid #ddd;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 25px;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      color: #bbb;
+    }
+
+    main {
+      max-width: 700px;
+      margin: auto;
+      padding: 16px;
+    }
+
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .nav button {
+      border: 0;
+      background: white;
+      padding: 12px 6px;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    }
+
+    .label {
+      color: #777;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .match {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 8px 0;
+    }
+
+    .muted {
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .amber {
+      background: #fff0c7;
+      color: #795700;
+    }
+
+    .green {
+      background: #dff5e4;
+      color: #17652b;
+    }
+
+    .button {
+      display: inline-block;
+      background: #111;
+      color: white;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .timeline-item {
+      border-left: 4px solid #ddd;
+      padding: 9px 12px;
+    }
+
+    .timeline-item strong {
+      display: block;
+    }
+
+    .timeline-item small {
+      color: #666;
+    }
+
+    footer {
+      text-align: center;
+      color: #777;
+      font-size: 12px;
+      padding: 15px 0 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚫⚪ NUFC Ticket Tracker</h1>
+  <p>Never miss your chance to get a ticket.</p>
+</header>
+
+<main>
+
+  <div class="nav">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('fixtures')">Fixtures</button>
+    <button onclick="showPage('guide')">Ticket Guide</button>
+  </div>
+
+  <section id="home">
+
+    <div class="card">
+
+      <div class="label">
+        Next ticket action
+      </div>
+
+      <div class="match">
+        Newcastle United
+      </div>
+
+      <p class="muted">
+        Your Newcastle ticket dashboard.
+        Official ticket dates will be added to each fixture.
+      </p>
+
+      <span class="status amber">
+        TICKET DATA COMING
+      </span>
+
+      <br>
+
+      <a
+        class="button"
+        href="https://www.newcastleunited.com/en/tickets/ticket-information"
+        target="_blank">
+        Official Ticket Information
+      </a>
+
+    </div>
+
+
+    <div class="card">
+
+      <div class="label">
+        Ticket journey
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <strong>🗳️ Ballot opens</strong>
+          <small>
+            Enter during the published window if eligible.
+          </small>
+        </div>
+
+        <div class="timeline-item">
+          <strong>⏰ Ballot closes</strong>
+          <small>
+            Don't miss the closing time.
+          </small>
+        </div>
+
+        <div class="timeline-item">
+          <strong>📧 Ballot result</strong>
+          <small>
+            Watch for the club's result.
+          </small>
+        </div>
+
+        <div class="timeline-item">
+          <strong>🎟️ Member Sale</strong>
+          <small>
+            Remaining tickets may become available.
+          </small>
+        </div>
+
+        <div class="timeline-item">
+          <strong>♻️ Ticket Exchange</strong>
+          <small>
+            Returned tickets may appear later.
+          </small>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="card">
+
+      <div class="label">
+        App status
+      </div>
+
+      <p id="status">
+        Loading...
+      </p>
+
+      <span class="status green">
+        ONLINE
+      </span>
+
+    </div>
+
+  </section>
+
+
+  <section id="fixtures" style="display:none">
+
+    <div class="card">
+
+      <div class="label">
+        Fixtures
+      </div>
+
+      <div class="match">
+        Upcoming Newcastle matches
+      </div>
+
+      <p class="muted">
+        Fixture and ticket information will appear here
+        as we build the live data system.
+      </p>
+
+      <a
+        class="button"
+        href="https://www.newcastleunited.com/en/fixtures"
+        target="_blank">
+        Official Fixtures
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <section id="guide" style="display:none">
+
+    <div class="card">
+
+      <div class="label">
+        Ticket guide
+      </div>
+
+      <div class="match">
+        How it works
+      </div>
+
+      <p>
+        <strong>Ballot</strong><br>
+        Enter during the published ballot window if eligible.
+      </p>
+
+      <p>
+        <strong>Member Sale</strong><br>
+        Remaining tickets may become available to eligible members.
+      </p>
+
+      <p>
+        <strong>Ticket Exchange</strong><br>
+        Resale tickets can appear through the official exchange.
+      </p>
+
+      <p>
+        <strong>Important</strong><br>
+        Always use Newcastle United's official ticketing channels.
+      </p>
+
+      <a
+        class="button"
+        href="https://www.newcastleunited.com/en/tickets"
+        target="_blank">
+        Newcastle United Tickets
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <footer>
+    NUFC Ticket Tracker · V1 prototype
+  </footer>
+
+</main>
+
+
+<script>
+
+function showPage(page) {
+
+  document.getElementById("home").style.display = "none";
+  document.getElementById("fixtures").style.display = "none";
+  document.getElementById("guide").style.display = "none";
+
+  document.getElementById(page).style.display = "block";
+}
+
+
+document.getElementById("status").textContent =
+  "Loaded at " + new Date().toLocaleTimeString();
+
+</script>
+
+</body>
+</html>
